@@ -4,13 +4,11 @@
       .bg-canvas { fill: #f4f5f7; }
       .walkway-floor { fill: #ffffff; stroke: #dcdde0; stroke-width: 1.5; }
       .zone-non-public { fill: #f8eed9; stroke: #ebd2a0; stroke-width: 1.5; }
-      .zone-anchor { fill: #f3f3f2; stroke: #c5c6c8; stroke-width: 2; }
-      .zone-tenant { fill: #f5f5f4; stroke: #c8c9cb; stroke-width: 1.5; }
-      .zone-tenant-emphasized { fill: #dfdfe1; stroke: #b2b4b8; stroke-width: 1.8; }
-      .zone-kiosk { fill: #efefef; stroke: #b0b2b5; stroke-width: 1.5; }
+      .zone-anchor, .zone-tenant, .zone-kiosk { fill: #f5f5f4; stroke: #c8c9cb; stroke-width: 1.5; }
       .zone-washroom { fill: #d8f1fb; stroke: #9ecae1; stroke-width: 1.8; }
       .zone-connector { fill: #dce3ea; stroke: #9fb0c2; stroke-width: 1.8; }
       .perimeter-wall { fill: none; stroke: #5a636e; stroke-width: 10; stroke-linejoin: miter; }
+      .nav-graph { display: none; fill: none; stroke: #ef4444; stroke-width: 3; }
     </style>
   </defs>
 
@@ -114,15 +112,15 @@
       804,312 858,312 858,438 804,438
     " />
     <!-- SoftMoc (s_5c1ba0c1b9c39d40c7000001) -->
-    <polygon id="zone-softmoc" class="zone-tenant-emphasized" points="
+    <polygon id="zone-softmoc" class="zone-tenant" points="
       858,342 922,342 922,438 858,438
     " />
     <!-- Dental Office (s_593eeadd5170d16f2c000078) -->
-    <polygon id="zone-dental-office" class="zone-tenant" points="
+    <polygon id="zone-dental-office" class="zone-tenant" data-door="952,230" points="
       850,188 952,188 952,266 850,266
     " />
     <!-- Total Beauty Essentials (s_593eeadd5170d16f2c000079) -->
-    <polygon id="zone-total-beauty" class="zone-tenant" points="
+    <polygon id="zone-total-beauty" class="zone-tenant" data-door="1040,230" points="
       952,188 1040,188 1040,266 952,266
     " />
     <!-- North-West Corner Reserve (s_593eeadd5170d16f2c000084) -->
@@ -296,7 +294,17 @@
     <rect id="conn-esc-south-wing" class="zone-connector" x="1068" y="808" width="14" height="44" />
   </g>
 
-  <!-- 9. OUTER PERIMETER WALL (#layer-walls-l1 - Single Closed Path, No Sub-Paths) -->
+  <!-- 9. WALKING NETWORK (#layer-nav-l1) - hidden, used for directions.
+       draw corridor centerlines, lines sharing an exact point are joined there.
+       stores/entrances/connectors snap to the nearest line automatically.
+       add data-door="x,y" on a store if it snaps to the wrong corridor. -->
+  <g id="layer-nav-l1" class="nav-graph">
+    <polyline points="568,465 646,465 750,465 860,465 959,460 1004,460 1085,490 1180,515 1300,515 1438,515 1510,505" />
+    <polyline points="1085,490 1130,420 1130,290 1130,200 1135,140" />
+    <polyline points="1085,490 1090,580 1100,700 1100,830 1100,960 1090,1030" />
+  </g>
+
+  <!-- 10. OUTER PERIMETER WALL (#layer-walls-l1 - Single Closed Path, No Sub-Paths) -->
   <g id="layer-walls-l1">
     <path id="wall-perimeter-l1" class="perimeter-wall" d="
       M 88,215 L 304,215 L 316,228 L 382,228 L 394,215 L 568,215

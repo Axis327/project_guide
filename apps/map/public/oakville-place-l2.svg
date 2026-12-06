@@ -4,14 +4,11 @@
       .bg-canvas { fill: #f4f5f7; }
       .walkway-floor { fill: #ffffff; stroke: #dcdde0; stroke-width: 1.5; }
       .zone-non-public { fill: #f8eed9; stroke: #ebd2a0; stroke-width: 1.5; }
-      .zone-anchor { fill: #f3f3f2; stroke: #c5c6c8; stroke-width: 2; }
-      .zone-anchor-featured { fill: #dfdfe1; stroke: #b2b4b8; stroke-width: 2; }
-      .zone-tenant { fill: #f5f5f4; stroke: #c8c9cb; stroke-width: 1.5; }
-      .zone-tenant-emphasized { fill: #dfdfe1; stroke: #b2b4b8; stroke-width: 1.8; }
-      .zone-kiosk { fill: #efefef; stroke: #b0b2b5; stroke-width: 1.5; }
+      .zone-anchor, .zone-tenant, .zone-kiosk { fill: #f5f5f4; stroke: #c8c9cb; stroke-width: 1.5; }
       .zone-washroom { fill: #d8f1fb; stroke: #9ecae1; stroke-width: 1.8; }
       .zone-connector { fill: #dce3ea; stroke: #9fb0c2; stroke-width: 1.8; }
       .perimeter-wall { fill: none; stroke: #5a636e; stroke-width: 10; stroke-linejoin: miter; }
+      .nav-graph { display: none; fill: none; stroke: #ef4444; stroke-width: 3; }
     </style>
   </defs>
 
@@ -81,7 +78,7 @@
       1516,480 1696,480 1696,742 1516,742
     " />
     <!-- Sephora (s_593f08295170d16f2c000213) -->
-    <polygon id="zone-sephora" class="zone-anchor-featured" points="
+    <polygon id="zone-sephora" class="zone-anchor" points="
       1196,538 1314,538 1314,712 1196,712
     " />
   </g>
@@ -106,7 +103,7 @@
       972,282 1058,282 1058,374 952,374 952,330 988,330 988,312 972,312
     " />
     <!-- La Vie En Rose (s_5e1cc4e763f9f40acc000000) -->
-    <polygon id="zone-la-vie-en-rose" class="zone-tenant-emphasized" points="
+    <polygon id="zone-la-vie-en-rose" class="zone-tenant" points="
       812,340 952,340 952,374 986,374 986,412 962,412 936,438 812,438
     " />
     <!-- Michael Hill Jewellers (s_593f08285170d16f2c0001d8) -->
@@ -311,7 +308,16 @@
     <rect id="conn-stairs-east" class="zone-connector" x="1412" y="456" width="52" height="28" />
   </g>
 
-  <!-- 9. OUTER PERIMETER WALL (#layer-walls-l2 - Single Closed Path, No Sub-Paths) -->
+  <!-- 9. WALKING NETWORK (#layer-nav-l2) - hidden, used for directions.
+       same rules as L1: corridor centerlines, shared points = junctions,
+       data-door="x,y" on a store to override where it snaps. -->
+  <g id="layer-nav-l2" class="nav-graph">
+    <polyline points="568,465 646,465 750,465 860,465 959,460 1004,460 1080,490 1170,505 1300,505 1438,510 1510,505" />
+    <polyline points="1080,490 1084,420 1084,300 1084,215" />
+    <polyline points="1080,490 1105,560 1108,700 1110,790 1122,870 1110,930 1000,965" />
+  </g>
+
+  <!-- 10. OUTER PERIMETER WALL (#layer-walls-l2 - Single Closed Path, No Sub-Paths) -->
   <g id="layer-walls-l2">
     <path id="wall-perimeter-l2" class="perimeter-wall" d="
       M 88,215 L 304,215 L 316,228 L 382,228 L 394,215 L 568,215

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import type { FloorKey, VenueBundle } from "../types/venue";
+import type { FloorKey, NavGraphData, VenueBundle } from "../types/venue";
+import { parseNavLayer } from "../utils/navGraph";
 
 export function useVenueData() {
   const [bundle, setBundle] = useState<VenueBundle | null>(null);
+  const [navGraph, setNavGraph] = useState<NavGraphData | null>(null);
   const [svgMarkup, setSvgMarkup] = useState<Record<FloorKey, string>>({
     L1: "",
     L2: "",
@@ -18,6 +20,7 @@ export function useVenueData() {
     ]).then(([bundleData, l1Text, l2Text]) => {
       if (cancelled) return;
       setBundle(bundleData);
+      setNavGraph({ L1: parseNavLayer(l1Text, "L1"), L2: parseNavLayer(l2Text, "L2") });
       setSvgMarkup({ L1: l1Text, L2: l2Text });
     });
 
@@ -26,5 +29,5 @@ export function useVenueData() {
     };
   }, []);
 
-  return { bundle, svgMarkup };
+  return { bundle, navGraph, svgMarkup };
 }

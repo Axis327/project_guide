@@ -10,8 +10,16 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  z-index: 10;
+  z-index: 25; /* above the panel so search results aren't hidden */
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.layer-toggles {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -28,6 +36,15 @@
   position: absolute;
   bottom: 10px;
   left: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+}
+
+.bottom-right-controls {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
   z-index: 10;
   display: flex;
   gap: 6px;
@@ -73,11 +90,24 @@ button.active {
   inset: 0;
   width: 2000px;
   height: 1125px;
-  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1), opacity 540ms ease;
+  will-change: transform, opacity;
 }
 
 .svg-floor-layer.visible {
-  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.svg-floor-layer.below {
+  transform: scale(0.85);
+}
+
+.svg-floor-layer.above {
+  transform: scale(1.18);
 }
 
 /* screen-space overlays */
@@ -86,6 +116,36 @@ button.active {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+}
+
+.label-overlay.enter-up {
+  animation: labels-zoom-out 660ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.label-overlay.enter-down {
+  animation: labels-zoom-in 660ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes labels-zoom-out {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes labels-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .map-label {
@@ -131,4 +191,193 @@ button.active {
 
 .map-tag.connector {
   background: #4b5563;
+}
+
+/* route drawn in world coords inside .map-stage */
+.route-layer {
+  position: absolute;
+  inset: 0;
+  width: 2000px;
+  height: 1125px;
+  pointer-events: none;
+}
+
+.route-line {
+  fill: none;
+  stroke: #2563eb;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* parts of the route on the other floor */
+.route-line.other-floor {
+  opacity: 0.25;
+}
+
+.route-line.dim {
+  opacity: 0.4;
+}
+
+.route-dot {
+  fill: #2563eb;
+  stroke: #fff;
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.route-dot.end {
+  fill: #1e3a8a;
+}
+
+/* search */
+.place-search {
+  position: relative;
+  width: 100%;
+}
+
+.main-search {
+  width: min(320px, calc(100vw - 120px));
+}
+
+.place-search input {
+  width: 100%;
+  padding: 6px;
+}
+
+.place-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #999;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 30;
+}
+
+.place-results button {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+}
+
+.place-results .empty {
+  padding: 6px 10px;
+}
+
+/* place / directions panel. bottom sheet on phones, left card on wider screens */
+.place-panel {
+  position: absolute;
+  z-index: 20;
+  background: #fff;
+  border: 1px solid #999;
+  padding: 10px 12px;
+  overflow-y: auto;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.place-panel.mode-nav {
+  max-height: 170px;
+}
+
+@media (min-width: 768px) {
+  .place-panel {
+    left: 10px;
+    right: auto;
+    bottom: auto;
+    top: 100px;
+    width: 320px;
+    max-height: calc(100% - 160px);
+  }
+
+  .place-panel.mode-nav {
+    max-height: calc(100% - 160px);
+  }
+}
+
+.place-panel b {
+  margin-right: 30px;
+}
+
+.place-panel ol {
+  padding-left: 20px;
+}
+
+.panel-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+/* floor change toast */
+.floor-toast {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  z-index: 20;
+  background: rgba(17, 24, 39, 0.9);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.floor-toast.up {
+  animation: toast-go-up 2250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.floor-toast.down {
+  animation: toast-go-down 2250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toast-go-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.96);
+  }
+}
+
+@keyframes toast-go-down {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
 }

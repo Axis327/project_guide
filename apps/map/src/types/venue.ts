@@ -25,6 +25,7 @@ export interface Floor {
   short_name: FloorKey;
   name: string;
   level_number: number;
+  svg_file?: string;
   units: Unit[];
   entrances: Entrance[];
 }

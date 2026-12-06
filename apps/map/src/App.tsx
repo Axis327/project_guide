@@ -26,12 +26,12 @@ const TOP_CONTROLS_H = 90;
 export default function App() {
   const viewportRef = useRef<HTMLDivElement>(null);
 
-  // qr deep-link params: ?floor=L1&focus=zone-hm&from=qr-l1-north
+  // qr deep-link params: ?venue=oakville-place&floor=L1&focus=zone-hm&from=qr-l1-north
   // ?debugnav shows the walking network drawn in the svgs
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
   const initialFloor: FloorKey = params.get("floor") === "L1" ? "L1" : "L2";
 
-  const { bundle, navGraph, svgMarkup } = useVenueData();
+  const { bundle, navGraph, svgMarkup } = useVenueData(params.get("venue") ?? undefined);
   const { camera, movedRef, showResetRotation, zoomBy, resetRotation, flyTo, handlers } =
     useMapCamera(viewportRef, bundle);
 

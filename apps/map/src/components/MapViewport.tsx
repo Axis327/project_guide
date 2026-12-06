@@ -1,13 +1,16 @@
-import type { MouseEvent, PointerEvent, ReactNode, RefObject } from "react";
+import type { MouseEvent, PointerEvent, ReactNode, RefObject, WheelEvent } from "react";
 import type { CameraState, FloorKey } from "../types/venue";
 
 interface MapViewportProps {
   viewportRef: RefObject<HTMLDivElement | null>;
   camera: CameraState;
   activeFloor: FloorKey;
+  floorOrigin: string;
   svgMarkup: Record<FloorKey, string>;
-  selectedId: string | null;
+  highlights: { floor: FloorKey; id: string; fill: string; stroke: string }[];
   showWashrooms: boolean;
+  showNavDebug?: boolean;
+  stageOverlay?: ReactNode;
   onMapClick: (e: MouseEvent<HTMLDivElement>) => void;
   handlers: {
     onPointerDown: (e: PointerEvent<HTMLDivElement>) => void;
@@ -15,6 +18,7 @@ interface MapViewportProps {
     onPointerUp: (e: PointerEvent<HTMLDivElement>) => void;
     onPointerCancel: (e: PointerEvent<HTMLDivElement>) => void;
     onPointerLeave: (e: PointerEvent<HTMLDivElement>) => void;
+    onWheel: (e: WheelEvent<HTMLDivElement>) => void;
   };
   children?: ReactNode;
 }
@@ -23,27 +27,31 @@ export function MapViewport({
   viewportRef,
   camera,
   activeFloor,
+  floorOrigin,
   svgMarkup,
-  selectedId,
+  highlights,
   showWashrooms,
+  showNavDebug,
+  stageOverlay,
   onMapClick,
   handlers,
   children,
 }: MapViewportProps) {
   return (
     <>
-      {/* highlight selected svg zone + dim washrooms when toggled off */}
+      {/* highlight selected / route start zones + dim washrooms when toggled off */}
       <style>{`
-        ${
-          selectedId
-            ? `#axis-floorplan-${activeFloor.toLowerCase()} #${selectedId} {
-                 fill: #93c5fd !important;
-                 stroke: #1d4ed8 !important;
+        ${highlights
+          .map(
+            (h) => `#axis-floorplan-${h.floor.toLowerCase()} #${h.id} {
+                 fill: ${h.fill} !important;
+                 stroke: ${h.stroke} !important;
                  stroke-width: 3px !important;
                }`
-            : ""
-        }
+          )
+          .join("\n")}
         ${!showWashrooms ? `.zone-washroom { opacity: 0.15; }` : ""}
+        ${showNavDebug ? `.nav-graph { display: inline !important; }` : ""}
       `}</style>
 
       <div
@@ -55,17 +63,20 @@ export function MapViewport({
         <div
           className="map-stage"
           style={{
-            transform: `translate3d(${camera.x}px, ${camera.y}px, 0) scale(${camera.scale})`,
+            transform: `translate3d(${camera.x}px, ${camera.y}px, 0) rotate(${camera.rotation}deg) scale(${camera.scale})`,
           }}
         >
           <div
-            className={`svg-floor-layer ${activeFloor === "L1" ? "visible" : ""}`}
+            className={`svg-floor-layer ${activeFloor === "L1" ? "visible" : "below"}`}
+            style={{ transformOrigin: floorOrigin }}
             dangerouslySetInnerHTML={{ __html: svgMarkup.L1 }}
           />
           <div
-            className={`svg-floor-layer ${activeFloor === "L2" ? "visible" : ""}`}
+            className={`svg-floor-layer ${activeFloor === "L2" ? "visible" : "above"}`}
+            style={{ transformOrigin: floorOrigin }}
             dangerouslySetInnerHTML={{ __html: svgMarkup.L2 }}
           />
+          {stageOverlay}
         </div>
 
         {children}

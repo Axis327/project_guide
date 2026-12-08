@@ -51,7 +51,7 @@ export function PlaceSearch({
               <button onClick={() => pick(p)}>
                 <span>{p.name}</span>
                 <small>
-                  {p.kind === "entrance" ? "Entrance" : p.category} · {p.floor}
+                  {" "}{p.kind === "entrance" ? "Entrance" : p.category} - {p.floor}
                 </small>
               </button>
             </li>

@@ -20,6 +20,7 @@ interface MapOverlaysProps {
   viewportRef: RefObject<HTMLDivElement | null>;
   layers: LayerVisibility;
   selectedId: string | null;
+  hereId?: string | null; // entrance the qr code was scanned at
 }
 
 export function MapOverlays({
@@ -31,6 +32,7 @@ export function MapOverlays({
   viewportRef,
   layers,
   selectedId,
+  hereId,
 }: MapOverlaysProps) {
   const relativeZoom = camera.scale / LABEL_BASE_SCALE;
 
@@ -66,21 +68,23 @@ export function MapOverlays({
         </div>
       ))}
 
-      {layers.entrances &&
-        currentFloor.entrances.map((ent) => {
-          const pos = worldToScreen(ent.position.x, ent.position.y, camera);
-          return (
-            <div
-              key={ent.anchor_id}
-              className="map-tag entrance"
-              style={{
-                transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
-              }}
-            >
-              IN
-            </div>
-          );
-        })}
+      {currentFloor.entrances.map((ent) => {
+        const isHere = ent.anchor_id === hereId;
+        // the "you are here" tag stays visible even with the entrances layer off
+        if (!layers.entrances && !isHere) return null;
+        const pos = worldToScreen(ent.position.x, ent.position.y, camera);
+        return (
+          <div
+            key={ent.anchor_id}
+            className={`map-tag entrance ${isHere ? "here" : ""}`}
+            style={{
+              transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
+            }}
+          >
+            {isHere ? "YOU ARE HERE" : "IN"}
+          </div>
+        );
+      })}
 
       {layers.connectors &&
         bundle.connections

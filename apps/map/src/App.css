@@ -189,6 +189,13 @@ button.active {
   background: #111827;
 }
 
+.map-tag.entrance.here {
+  background: #dc2626;
+  font-size: 11px;
+  padding: 3px 7px;
+  z-index: 1;
+}
+
 .map-tag.connector {
   background: #4b5563;
 }

@@ -274,6 +274,7 @@ export default function App() {
           viewportRef={viewportRef}
           layers={layers}
           selectedId={labelSelectedId}
+          hereId={params.get("from")}
         />
       </MapViewport>
 
